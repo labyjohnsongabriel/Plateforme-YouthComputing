@@ -1,0 +1,194 @@
+{{!-- src/templates/emails/registrationConfirmation.handlebars --}}
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmation d'inscription - Youth Computing</title>
+    <style>
+        body {
+            font-family: 'Ubuntu', 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #010B40 0%, #001a6e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .success-icon {
+            text-align: center;
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .info-card {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .info-card h3 {
+            margin-top: 0;
+            color: #010B40;
+        }
+
+        .info-row {
+            display: flex;
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .info-label {
+            font-weight: bold;
+            width: 120px;
+            color: #666;
+        }
+
+        .info-value {
+            flex: 1;
+            color: #333;
+        }
+
+        .button {
+            display: inline-block;
+            background-color: #F13544;
+            color: white;
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            margin: 10px 5px;
+            font-weight: bold;
+        }
+
+        .button-secondary {
+            background-color: #010B40;
+        }
+
+        .calendar-box {
+            background-color: #e8f4e8;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .footer {
+            background-color: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="success-icon">✅</div>
+            <h1>Inscription confirmée !</h1>
+        </div>
+
+        <div class="content">
+            <h2>Bonjour {{name}},</h2>
+
+            <p>Félicitations ! Votre inscription à la formation <strong>{{formationTitle}}</strong> a été confirmée avec
+                succès.</p>
+
+            <div class="info-card">
+                <h3>📋 Détails de votre inscription</h3>
+                <div class="info-row">
+                    <div class="info-label">Numéro :</div>
+                    <div class="info-value">{{registrationNumber}}</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Formation :</div>
+                    <div class="info-value">{{formationTitle}}</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Date :</div>
+                    <div class="info-value">{{sessionDate}} à {{sessionTime}}</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Durée :</div>
+                    <div class="info-value">{{duration}}</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Lieu :</div>
+                    <div class="info-value">{{location}}</div>
+                </div>
+                {{#if isPaid}}
+                <div class="info-row">
+                    <div class="info-label">Paiement :</div>
+                    <div class="info-value">{{paymentStatus}}</div>
+                </div>
+                {{/if}}
+            </div>
+
+            <div class="calendar-box">
+                <strong>📅 À ajouter à votre agenda :</strong><br>
+                La formation débutera le <strong>{{sessionDate}}</strong> à <strong>{{sessionTime}}</strong>
+            </div>
+
+            <h3>📌 Que faire maintenant ?</h3>
+            <ul>
+                <li>Préparez-vous : rassemblez le matériel nécessaire</li>
+                <li>Consultez nos ressources pré-formation sur notre site</li>
+                <li>Rejoignez notre groupe WhatsApp pour échanger avec les autres participants</li>
+                <li>Marquez la date dans votre calendrier</li>
+            </ul>
+
+            <div style="text-align: center;">
+                <a href="{{formationUrl}}" class="button">Voir les détails</a>
+                <a href="{{calendarUrl}}" class="button button-secondary">Ajouter au calendrier</a>
+            </div>
+
+            <div style="margin-top: 30px; padding: 15px; background-color: #f0f7ff; border-radius: 5px;">
+                <strong>💡 Besoin d'aide ?</strong><br>
+                Contactez-nous par email à <a
+                    href="mailto:formations@youthcomputing.mg">formations@youthcomputing.mg</a><br>
+                Ou par téléphone au <strong>+261 34 00 000 00</strong>
+            </div>
+
+            <p>Nous avons hâte de vous accueillir !</p>
+
+            <p>Cordialement,<br>
+                <strong>L'équipe formation Youth Computing</strong>
+            </p>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2024 Youth Computing - Formation et innovation numérique</p>
+            <p>Cet email est une confirmation officielle de votre inscription.</p>
+        </div>
+    </div>
+</body>
+
+</html>

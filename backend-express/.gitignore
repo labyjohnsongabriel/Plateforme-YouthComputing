@@ -1,0 +1,30 @@
+# dependencies
+node_modules/
+
+# env
+.env
+.env.*
+
+# logs
+logs/
+*.log
+
+# uploads
+uploads/*
+!uploads/.gitkeep
+
+# coverage
+coverage/
+
+# cache
+.cache/
+
+# vscode
+.vscode/
+
+# build
+dist/
+
+# OS
+.DS_Store
+Thumbs.db

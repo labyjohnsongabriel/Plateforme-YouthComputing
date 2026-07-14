@@ -1,0 +1,253 @@
+{{!-- src/templates/pdf/certificate.hbs --}}
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Certificat de Participation - Youth Computing</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Ubuntu', 'Segoe UI', Arial, sans-serif;
+            background: white;
+        }
+
+        .certificate {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+        }
+
+        .border {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 3px solid #010B40;
+            border-radius: 15px;
+            pointer-events: none;
+        }
+
+        .border-inner {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            right: 30px;
+            bottom: 30px;
+            border: 1px solid #F13544;
+            border-radius: 10px;
+            pointer-events: none;
+        }
+
+        .content {
+            position: relative;
+            padding: 60px 50px;
+            text-align: center;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #010B40;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            color: #F13544;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .title {
+            font-size: 42px;
+            font-weight: bold;
+            color: #010B40;
+            margin: 30px 0;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .recipient {
+            margin: 30px 0;
+        }
+
+        .recipient-name {
+            font-size: 48px;
+            font-weight: bold;
+            color: #F13544;
+            margin: 20px 0;
+            padding: 10px;
+            border-bottom: 2px solid #010B40;
+            display: inline-block;
+        }
+
+        .description {
+            font-size: 18px;
+            color: #333;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+
+        .course-details {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px auto;
+            width: 80%;
+        }
+
+        .course-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #010B40;
+        }
+
+        .course-date {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .signatures {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+            padding-top: 20px;
+        }
+
+        .signature {
+            text-align: center;
+            flex: 1;
+        }
+
+        .signature-line {
+            width: 200px;
+            border-top: 1px solid #333;
+            margin: 10px auto;
+        }
+
+        .signature-name {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .signature-title {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .certificate-number {
+            font-size: 12px;
+            color: #999;
+            margin-top: 20px;
+        }
+
+        .qr-code {
+            position: absolute;
+            bottom: 40px;
+            right: 50px;
+            width: 80px;
+            height: 80px;
+        }
+
+        .seal {
+            position: absolute;
+            bottom: 40px;
+            left: 50px;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 2px solid #F13544;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: #F13544;
+            text-align: center;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="certificate">
+        <div class="border"></div>
+        <div class="border-inner"></div>
+
+        <div class="content">
+            <div class="header">
+                <div class="logo">YOUTH COMPUTING</div>
+                <div class="subtitle">Inclusion • Innovation • Solidarité</div>
+            </div>
+
+            <div>
+                <div class="title">CERTIFICAT DE PARTICIPATION</div>
+
+                <div class="recipient">
+                    <div class="recipient-name">{{participantName}}</div>
+                </div>
+
+                <div class="description">
+                    a participé avec succès à la formation
+                </div>
+
+                <div class="course-details">
+                    <div class="course-title">{{courseTitle}}</div>
+                    <div class="course-date">
+                        Durée : {{duration}} heures |
+                        Date : {{completionDate}}
+                    </div>
+                </div>
+
+                <div class="description">
+                    et a démontré les compétences et connaissances nécessaires<br>
+                    pour la maîtrise des sujets abordés.
+                </div>
+            </div>
+
+            <div>
+                <div class="signatures">
+                    <div class="signature">
+                        <div class="signature-line"></div>
+                        <div class="signature-name">{{presidentName}}</div>
+                        <div class="signature-title">Président de Youth Computing</div>
+                    </div>
+                    <div class="signature">
+                        <div class="signature-line"></div>
+                        <div class="signature-name">{{instructorName}}</div>
+                        <div class="signature-title">Formateur</div>
+                    </div>
+                </div>
+
+                <div class="certificate-number">
+                    Certificat N° {{certificateNumber}}
+                </div>
+            </div>
+
+            <div class="qr-code">
+                <img src="{{qrCodeUrl}}" alt="QR Code" width="80" height="80">
+            </div>
+
+            <div class="seal">
+                YOUTH<br>COMPUTING
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

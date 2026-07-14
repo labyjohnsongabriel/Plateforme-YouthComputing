@@ -1,0 +1,183 @@
+{{!-- src/templates/emails/membershipBadge.handlebars --}}
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Votre badge membre Y2C - Youth Computing</title>
+    <style>
+        body {
+            font-family: 'Ubuntu', 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #010B40 0%, #001a6e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .badge-container {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .badge-header {
+            background: #010B40;
+            color: white;
+            padding: 15px;
+            border-radius: 10px 10px 0 0;
+            margin: -20px -20px 20px -20px;
+        }
+
+        .badge-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #F13544;
+            margin: 10px 0;
+        }
+
+        .qr-code {
+            text-align: center;
+            margin: 20px 0;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .benefits-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .benefits-list li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .benefits-list li:before {
+            content: "✓";
+            color: #28a745;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .button {
+            display: inline-block;
+            background-color: #F13544;
+            color: white;
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            margin: 10px 5px;
+            font-weight: bold;
+        }
+
+        .footer {
+            background-color: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏆 Bienvenue dans la communauté Y2C !</h1>
+        </div>
+
+        <div class="content">
+            <h2>Félicitations {{name}} !</h2>
+
+            <p>Vous êtes désormais officiellement membre de la <strong>Youth Computing Community (Y2C)</strong>. Nous
+                sommes ravis de vous compter parmi nos membres actifs !</p>
+
+            <div class="badge-container">
+                <div class="badge-header">
+                    <strong>YOUTH COMPUTING COMMUNITY</strong>
+                </div>
+
+                <div style="font-size: 18px; font-weight: bold;">{{name}}</div>
+                <div class="badge-number">{{badgeNumber}}</div>
+
+                <div class="qr-code">
+                    <strong>🔑 Votre QR Code d'accès</strong><br>
+                    <img src="{{qrCodeUrl}}" alt="QR Code" width="150" height="150">
+                    <p style="font-size: 12px; margin-top: 10px;">Présentez ce code pour accéder aux événements Y2C</p>
+                </div>
+
+                <div style="margin-top: 15px; font-size: 14px;">
+                    <div>Membre depuis : {{joinedDate}}</div>
+                    <div>Validité : jusqu'au {{expiryDate}}</div>
+                </div>
+            </div>
+
+            <h3>✨ Vos avantages exclusifs :</h3>
+            <ul class="benefits-list">
+                <li>Réduction de 20% sur toutes nos formations</li>
+                <li>Accès prioritaire aux événements et conférences</li>
+                <li>Invitations aux meetups et hackathons Y2C</li>
+                <li>Accès à notre réseau de partenaires</li>
+                <li>Certificats et badges numériques</li>
+                <li>Espace membre dédié sur notre plateforme</li>
+            </ul>
+
+            <h3>🎯 Prochaines activités Y2C :</h3>
+            <ul>
+                <li><strong>Team Set Up</strong> - Networking mensuel</li>
+                <li><strong>3S (Skill Sharing Session)</strong> - Ateliers techniques</li>
+                <li><strong>Team Realize</strong> - Projets collaboratifs</li>
+                <li><strong>Coffreday</strong> - Rencontres d'affaires</li>
+                <li><strong>Hack a Town</strong> - Hackathons communautaires</li>
+            </ul>
+
+            <div style="text-align: center;">
+                <a href="{{communityUrl}}" class="button">Accéder à l'espace membre</a>
+                <a href="{{eventsUrl}}" class="button button-secondary">Voir les événements</a>
+            </div>
+
+            <div style="margin-top: 30px; padding: 15px; background-color: #f0f7ff; border-radius: 5px;">
+                <strong>📱 Rejoignez notre groupe WhatsApp exclusif :</strong><br>
+                <a href="{{whatsappGroupUrl}}" style="color: #010B40;">Cliquez ici pour rejoindre la communauté Y2C</a>
+            </div>
+
+            <p>Ensemble, construisons l'avenir numérique de Madagascar !</p>
+
+            <p>Cordialement,<br>
+                <strong>L'équipe Youth Computing</strong><br>
+                <em>Inclusion, Innovation, Solidarité</em>
+            </p>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2024 Youth Computing - Communauté Y2C</p>
+            <p>Conservez ce badge numérique. Il est votre preuve d'adhésion.</p>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,51 @@
+{
+  "name": "backend-express",
+  "version": "1.0.0",
+  "description": "Backend professionnel avec Express MongoDB JWT et Socket.IO",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "check-users": "node scripts/check-users.js",
+    "migrate": "node scripts/migrate-users.js",
+    "fix-users": "node scripts/fix-users.js",
+    "fix-avatars": "node scripts/fix-avatars.js",
+    "fix-indexes": "node scripts/fix-indexes.js",
+    "fix-usernames": "node scripts/fix-usernames.js",
+    "fix-all": "npm run fix-indexes && npm run fix-usernames && npm run fix-avatars"
+  },
+  "keywords": [],
+  "author": "LABY Gabriel Johnson",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.17.0",
+    "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.10.0",
+    "compression": "^1.8.1",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.5.2",
+    "express-validator": "^7.3.2",
+    "handlebars": "^4.7.9",
+    "helmet": "^8.2.0",
+    "ioredis": "^5.10.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.24.0",
+    "morgan": "^1.10.1",
+    "multer": "^2.1.1",
+    "nodemailer": "^8.0.11",
+    "rate-limit-redis": "^5.0.0",
+    "socket.io": "^4.8.3",
+    "socket.io-client": "^4.8.3",
+    "twilio": "^6.0.2",
+    "uuid": "^14.0.0",
+    "winston": "^3.19.0",
+    "xss": "^1.0.15"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

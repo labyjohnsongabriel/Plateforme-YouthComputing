@@ -1,0 +1,29 @@
+# dependencies
+node_modules/
+
+# next
+.next/
+out/
+
+# logs
+*.log
+npm-debug.log*
+
+# env
+.env.local
+.env.development.local
+.env.production.local
+
+# cache
+.turbo/
+
+# vscode
+.vscode/
+
+# build
+dist/
+build/
+
+# OS
+.DS_Store
+Thumbs.db
